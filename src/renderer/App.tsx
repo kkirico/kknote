@@ -23,6 +23,7 @@ import { Editor } from "./Editor";
 import { extensions } from "./extensions";
 import { SaveQueue, type SaveState } from "./save-queue";
 import { Modal } from "./Modal";
+import { isComposingKey } from "./ime";
 
 export function App() {
 	const [book, setBook] = useState<Notebook | null>(null);
@@ -114,7 +115,7 @@ export function App() {
 	}, [queue]);
 	const keyRef = useRef<(event: KeyboardEvent) => void>(() => {});
 	keyRef.current = (event) => {
-		if (event.isComposing) return;
+		if (isComposingKey(event, editor.current?.view.composing)) return;
 		if (event.key === "Escape") {
 			event.preventDefault();
 			if (link) closeLink();
